@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { Playfair_Display } from "next/font/google";
+import { Oswald, Golos_Text } from "next/font/google";
 import "./globals.scss";
 
-const inter = Inter({
-  variable: "--font-inter",
+const oswald = Oswald({
+  variable: "--font-oswald",
   subsets: ["latin", "cyrillic"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
-const instrumentSerif = Playfair_Display({
-  variable: "--font-instrument-serif",
+const golos = Golos_Text({
+  variable: "--font-golos",
   subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Прус Мерч — корпоративный мерч под ключ",
+  title: {
+    default: "Прус Мерч — корпоративный мерч под ключ",
+    template: "%s — Прус Мерч",
+  },
   description:
-    "Производство корпоративного мерча и сувенирной продукции. Тиражи от 10 штук. Помогаем с идеей и макетом. Доставка по всей России.",
+    "Производство корпоративного мерча и сувенирной продукции. Тиражи от 10 штук. Придумаем дизайн, напечатаем и доставим по всей России.",
 };
 
 export default function RootLayout({
@@ -30,7 +34,7 @@ export default function RootLayout({
     <html
       lang="ru"
       suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${oswald.variable} ${golos.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
