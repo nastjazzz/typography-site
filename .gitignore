@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# photo source archive (see docs/photo-attribution.md)
+/momPhotos/
+# superpowers workspaces
+/.superpowers/
