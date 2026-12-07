@@ -1,51 +1,50 @@
-"use client";
-
+import Link from "next/link";
 import { Logo } from "./Logo";
-
-const navLinks = [
-  { label: "Услуги", href: "#services" },
-  { label: "Как работаем", href: "#how" },
-  { label: "Кейсы", href: "#cases" },
-  { label: "Контакты", href: "#contacts" },
-];
+import { NAV_LINKS } from "../lib/nav";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    <footer
+      className="border-t-2 bg-paper"
+      style={{ borderColor: "var(--line-strong)" }}
+    >
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <a href="#" className="flex items-center gap-2 text-foreground font-display text-xl font-medium mb-4">
+            <Link href="/" className="mb-4 flex items-center gap-2.5 text-foreground" aria-label="Прус Мерч — на главную">
+              <span className="inline-block h-[14px] w-[14px] bg-red" aria-hidden="true" />
               <Logo size={24} />
-              <span>Прус Мерч</span>
-            </a>
-            <p className="text-sm text-muted max-w-xs">
+              <span className="font-display text-lg font-semibold uppercase tracking-[0.06em]">
+                Прус Мерч
+              </span>
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-muted">
               Производство корпоративного мерча и сувенирной продукции по всей России
             </p>
           </div>
 
           <nav aria-label="Навигация в подвале">
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-sm text-muted hover:text-foreground transition-colors">
+                  <Link href={link.href} className="text-sm font-medium text-muted hover:text-foreground transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div>
-            <h3 className="font-medium mb-3">Контакты</h3>
-            <ul className="space-y-2 text-sm text-muted">
+            <h2 className="mb-3 font-display text-base font-semibold uppercase tracking-wide">Контакты</h2>
+            <ul className="space-y-2.5 text-sm text-muted">
               <li>
-                <a href="tel:+79637824837" className="hover:text-foreground transition-colors">
+                <a href="tel:+79637824837" className="font-medium text-foreground hover:text-red-text transition-colors">
                   +7 963 782-48-37
                 </a>
               </li>
               <li>
-                <a href="mailto:t0105@mail.ru" className="hover:text-foreground transition-colors">
+                <a href="mailto:t0105@mail.ru" className="font-medium text-foreground hover:text-red-text transition-colors">
                   t0105@mail.ru
                 </a>
               </li>
@@ -55,11 +54,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between gap-4 text-xs text-muted">
+        <div
+          className="flex flex-col justify-between gap-3 border-t pt-6 text-xs text-muted sm:flex-row"
+          style={{ borderColor: "var(--line)" }}
+        >
           <p>&copy; 2026 Прус Мерч. Услуги оказывает ИП [ЗАГЛУШКА ФИО], ОГРНИП [ЗАГЛУШКА], ИНН [ЗАГЛУШКА]</p>
-          <a href="/privacy" className="hover:text-foreground transition-colors">
+          <Link href="/privacy" className="font-medium hover:text-foreground transition-colors">
             Политика конфиденциальности
-          </a>
+          </Link>
         </div>
       </div>
     </footer>
