@@ -8,11 +8,10 @@ import { Cases } from "@/components/Cases";
 import { Clients } from "@/components/Clients";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
 
 export default function Home() {
   return (
-    <ThemeProvider>
+    <>
       <Header />
       <main>
         <Hero />
@@ -25,6 +24,6 @@ export default function Home() {
         <ContactForm />
       </main>
       <Footer />
-    </ThemeProvider>
+    </>
   );
 }

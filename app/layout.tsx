@@ -36,7 +36,16 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${oswald.variable} ${golos.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          id="theme-init"
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})()",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

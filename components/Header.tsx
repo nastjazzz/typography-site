@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { useTheme } from "./ThemeProvider";
 
 const navLinks = [
   { label: "Услуги", href: "#services" },
@@ -15,7 +14,6 @@ const navLinks = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -51,14 +49,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={toggle}
-            className="p-2 rounded-lg hover:bg-surface-alt transition-colors"
-            aria-label={theme === "light" ? "Переключить на тёмную тему" : "Переключить на светлую тему"}
-          >
-            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-
           <a
             href="#contacts"
             className="hidden sm:inline-flex items-center px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors"
