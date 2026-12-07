@@ -10,6 +10,12 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(thres
     const el = ref.current;
     if (!el) return;
 
+    // уважаем prefers-reduced-motion: без анимаций — контент виден сразу
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -17,7 +23,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(thres
           observer.unobserve(el);
         }
       },
-      { threshold }
+      { threshold },
     );
 
     observer.observe(el);
