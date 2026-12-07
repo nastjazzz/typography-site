@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+:HL["/typography-site/_next/static/css/5e4a37895eb86796.css","style"]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/typography-site/_next/static/css/5e4a37895eb86796.css","precedence":"next"}]],["$","html",null,{"lang":"ru","suppressHydrationWarning":true,"className":"__variable_d326d1 __variable_d40d08 h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","script",null,{"id":"theme-init","dangerouslySetInnerHTML":{"__html":"(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})()"}}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"lXljGS7mrh2niC46tvELj"}
