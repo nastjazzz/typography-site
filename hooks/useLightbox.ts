@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer } from "react";
+import { useCallback, useReducer } from "react";
 
 export type LightboxState = { open: boolean; index: number };
 
@@ -34,11 +34,12 @@ export function useLightbox(total: number) {
     index: 0,
   });
 
-  return {
-    state,
-    open: (i: number) => dispatch({ type: "open", index: i }),
-    close: () => dispatch({ type: "close" }),
-    next: () => dispatch({ type: "next", total }),
-    prev: () => dispatch({ type: "prev", total }),
-  };
+  // Колбэки стабильны по identity: Lightbox держит их в deps эффекта
+  // фокуса, иначе каждый next/prev пересоздаёт эффект и роняет фокус (re-review F1).
+  const open = useCallback((i: number) => dispatch({ type: "open", index: i }), []);
+  const close = useCallback(() => dispatch({ type: "close" }), []);
+  const next = useCallback(() => dispatch({ type: "next", total }), [total]);
+  const prev = useCallback(() => dispatch({ type: "prev", total }), [total]);
+
+  return { state, open, close, next, prev };
 }

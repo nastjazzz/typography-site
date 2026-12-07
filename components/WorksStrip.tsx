@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { works } from "../data/works";
 import { SampleCard } from "./SampleCard";
 
@@ -27,7 +26,6 @@ export function WorksStrip() {
         >
           Смотреть все работы
           {rest > 0 && <span className="text-xs font-normal text-muted">и ещё {rest}</span>}
-          <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </section>
