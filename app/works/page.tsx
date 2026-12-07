@@ -52,7 +52,7 @@ export default function WorksPage() {
           </p>
           <Link
             href="/contacts"
-            className="mt-6 inline-flex h-12 items-center rounded-md bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-hover"
+            className="mt-6 inline-flex h-12 items-center rounded-md bg-red px-7 text-base font-semibold text-on-red transition-colors hover:bg-red-hover"
           >
             Получить расчёт
           </Link>

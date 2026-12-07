@@ -134,7 +134,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="mt-6 inline-flex h-12 items-center rounded-md bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 inline-flex h-12 items-center rounded-md bg-red px-7 text-base font-semibold text-on-red transition-colors hover:bg-red-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? "Отправляем…" : "Отправить заявку"}
       </button>

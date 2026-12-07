@@ -80,7 +80,7 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/contacts"
-            className="hidden sm:inline-flex items-center h-11 rounded-md bg-red px-5 text-sm font-semibold text-white hover:bg-red-hover transition-colors"
+            className="hidden sm:inline-flex items-center h-11 rounded-md bg-red px-5 text-sm font-semibold text-on-red hover:bg-red-hover transition-colors"
           >
             Получить расчёт
           </Link>
@@ -121,7 +121,7 @@ export function Header() {
           <Link
             href="/contacts"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 flex h-12 items-center justify-center rounded-md bg-red text-base font-semibold text-white"
+            className="mt-3 flex h-12 items-center justify-center rounded-md bg-red text-base font-semibold text-on-red"
           >
             Получить расчёт
           </Link>

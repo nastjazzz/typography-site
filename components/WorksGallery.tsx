@@ -34,7 +34,7 @@ export function WorksGallery() {
             aria-pressed={chip === c.id}
             className={`h-11 rounded-full border-[1.5px] px-5 text-sm font-medium transition-colors ${
               chip === c.id
-                ? "text-white"
+                ? "text-on-ink"
                 : "text-foreground hover:bg-surface-alt"
             }`}
             style={

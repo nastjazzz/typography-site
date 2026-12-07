@@ -7,7 +7,7 @@ import type { LightboxState } from "../hooks/useLightbox";
 
 /**
  * Лайтбокс: крупное фото + история заказа, фокус-ловушка,
- * Esc/фон — закрыть, ←/→ — листать.
+ * Esc/фон — закрыть, стрелки влево/вправо — листать.
  */
 export function Lightbox({
   list,

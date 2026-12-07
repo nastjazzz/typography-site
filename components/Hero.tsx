@@ -34,7 +34,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link
               href="/contacts"
-              className="inline-flex h-12 items-center rounded-md bg-red px-6 text-base font-semibold text-white hover:bg-red-hover transition-colors"
+              className="inline-flex h-12 items-center rounded-md bg-red px-6 text-base font-semibold text-on-red hover:bg-red-hover transition-colors"
             >
               Получить расчёт
             </Link>

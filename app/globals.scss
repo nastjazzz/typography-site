@@ -17,6 +17,8 @@
   --color-red: var(--red);
   --color-red-hover: var(--red-hover);
   --color-red-text: var(--red-text);
+  --color-on-red: var(--on-red);
+  --color-on-ink: var(--on-ink);
   --font-display: var(--font-oswald);
   --font-body: var(--font-golos);
 }
@@ -37,6 +39,10 @@
   --red-hover: #b52c16;
   --red-soft: #fbe9e5;
   --red-text: #c22f18;
+  // текст на заливках (WCAG AA, см. tests/contrast.test.ts):
+  // белый на #d9341b = 4.7:1, на #b52c16 = 6.3:1
+  --on-red: #ffffff;
+  --on-ink: #ffffff;
 
   // краски-торцы образцов
   --ink-red: #d9341b;
@@ -62,6 +68,10 @@
   --red-hover: #f25a40;
   --red-soft: #33150f;
   --red-text: #ff6a50;
+  // белый на #e8482e = 3.9:1 — не проходит AA, текст кнопок тёмный:
+  // #17171a на #e8482e = 4.6:1, на #f25a40 = 5.4:1; на --ink(#f1efe9) = 15.6:1
+  --on-red: #17171a;
+  --on-ink: #17171a;
 
   --ink-red: #e8482e;
   --ink-blue: #4e86d6;
@@ -86,7 +96,7 @@ body {
 
 ::selection {
   background: var(--red);
-  color: #fff;
+  color: var(--on-red);
 }
 
 :focus-visible {
