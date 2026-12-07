@@ -1,94 +1,48 @@
-"use client";
-
-import { type LucideIcon } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import {
   Shirt,
+  Layers,
   Dumbbell,
   Coffee,
   ShoppingBag,
   BookOpen,
-  PenLine,
-  Sparkles,
+  Pen,
+  PackageSearch,
 } from "lucide-react";
 
-function HoodieIcon({ size = 24, className = "", strokeWidth = 2 }: { size?: number; className?: string; strokeWidth?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M4 9l2-4h12l2 4" />
-      <path d="M2 11l4 0v8a2 2 0 002 2h8a2 2 0 002-2v-8l4 0" />
-      <path d="M10 5v6" />
-      <path d="M14 5v6" />
-    </svg>
-  );
-}
-
-type ServiceItem = {
-  icon: LucideIcon | typeof HoodieIcon;
-  title: string;
-  desc: string;
-};
-
-const services: ServiceItem[] = [
-  { icon: Shirt, title: "Футболки", desc: "Шёлкография, вышивка, DTG-печать" },
-  { icon: HoodieIcon, title: "Толстовки и худи", desc: "Утеплённые модели с нанесением" },
-  { icon: Dumbbell, title: "Спортивная одежда", desc: "Форма для команд и соревнований" },
-  { icon: Coffee, title: "Кружки и посуда", desc: "Керамика, термокружки, кружки-хамелеоны" },
-  { icon: ShoppingBag, title: "Шоперы и текстиль", desc: "Хлопковые и ламинированные шоперы" },
-  { icon: BookOpen, title: "Блокноты и полиграфия", desc: "Брендированные ежедневники и блокноты" },
-  { icon: PenLine, title: "Ручки и сувениры", desc: "Письменные принадлежности и мелочи" },
-  { icon: Sparkles, title: "Нестандартные заказы", desc: "Подберём решение под любую задачу" },
+const services = [
+  { Icon: Shirt, title: "Футболки", desc: "Однотонные и с полноцветной печатью" },
+  { Icon: Layers, title: "Толстовки и худи", desc: "Принт, вышивка, термопечать" },
+  { Icon: Dumbbell, title: "Спортивная одежда", desc: "Экипировка команд и клубов" },
+  { Icon: Coffee, title: "Кружки и посуда", desc: "Керамика, стекло, термокружки" },
+  { Icon: ShoppingBag, title: "Шоперы и текстиль", desc: "Пошив под заказ и нанесение" },
+  { Icon: BookOpen, title: "Блокноты и полиграфия", desc: "Конверты, папки, календари" },
+  { Icon: Pen, title: "Ручки и сувениры", desc: "Гравировка и тампопечать" },
+  { Icon: PackageSearch, title: "Нестандартные заказы", desc: "Найдём производство под задачу" },
 ];
 
 export function Services() {
-  const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-
   return (
-    <section id="services" ref={ref} className="py-20 md:py-28">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div
-          className={`transition-all duration-600 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] mb-4">
-            Что делаем
-          </h2>
-          <p className="text-muted max-w-2xl mb-12">
-            Полный цикл производства корпоративного мерча — от идеи до доставки
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map((service, i) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.title}
-                className={`group p-6 rounded-2xl bg-surface border border-border hover:border-accent/30 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: isVisible ? `${i * 60}ms` : "0ms" }}
-              >
-                <Icon size={28} className="text-accent mb-4" strokeWidth={1.5} />
-                <h3 className="font-medium mb-1">{service.title}</h3>
-                <p className="text-sm text-muted">{service.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div
-          className={`mt-8 p-6 rounded-2xl bg-accent-soft border border-accent/10 text-center transition-all duration-600 delay-500 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <p className="text-muted">
-            Не нашли нужное? Мы можем найти и организовать производство любого
-            сувенира под вашу задачу.
-          </p>
-        </div>
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold uppercase text-foreground">
+        Что делаем
+      </h2>
+      <div className="mt-10 grid grid-cols-1 gap-px border border-border sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: "var(--line)" }}>
+        {services.map(({ Icon, title, desc }) => (
+          <div
+            key={title}
+            className="group flex flex-col gap-3 border p-6 transition-colors hover:bg-surface-alt sm:border-b-0 lg:border-b-0"
+            style={{ borderColor: "var(--line)", background: "var(--card)" }}
+          >
+            <Icon size={28} strokeWidth={1.5} className="text-red-text" aria-hidden="true" />
+            <h3 className="font-semibold text-foreground">{title}</h3>
+            <p className="text-sm leading-relaxed text-muted">{desc}</p>
+          </div>
+        ))}
       </div>
+      <p className="mt-6 text-sm leading-relaxed text-muted">
+        Не нашли нужное? Найдём и организуем производство любого сувенира под
+        вашу задачу.
+      </p>
     </section>
   );
 }

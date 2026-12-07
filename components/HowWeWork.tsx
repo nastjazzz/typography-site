@@ -1,86 +1,39 @@
-"use client";
-
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { ClipboardList, MessageSquare, Factory, Truck } from "lucide-react";
-
 const steps = [
-  {
-    icon: ClipboardList,
-    title: "Заявка",
-    desc: "Оставляете контакт и описание задачи",
-  },
-  {
-    icon: MessageSquare,
-    title: "Обсуждение и макет",
-    desc: "Уточняем детали, предлагаем варианты, готовим макет",
-  },
-  {
-    icon: Factory,
-    title: "Производство",
-    desc: "Запускаем тираж, контролируем качество",
-  },
-  {
-    icon: Truck,
-    title: "Доставка",
-    desc: "Упаковываем и отправляем в любую точку России",
-  },
+  { title: "Заявка", text: "Оставляете контакт и описание задачи" },
+  { title: "Обсуждение и макет", text: "Уточняем детали, предлагаем варианты, готовим макет" },
+  { title: "Производство", text: "Запускаем тираж, контролируем качество" },
+  { title: "Доставка", text: "Упаковываем и отправляем в любую точку России" },
 ];
 
 export function HowWeWork() {
-  const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-
   return (
-    <section id="how" ref={ref} className="py-20 md:py-28 bg-surface-alt">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div
-          className={`transition-all duration-600 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] mb-4 text-center">
-            Как работаем
-          </h2>
-          <p className="text-muted text-center max-w-xl mx-auto mb-12">
-            От заявки до доставки — полный цикл под ключ
-          </p>
-        </div>
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold uppercase text-foreground">
+        Как работаем
+      </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-4 relative">
-          {steps.map((step, i) => (
-            <div key={step.title} className="relative">
-              <div
-                className={`flex flex-col items-center text-center p-6 rounded-2xl bg-surface border border-border transition-all duration-300 ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: isVisible ? `${i * 120}ms` : "0ms" }}
+      <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        {steps.map((step, i) => (
+          <li key={step.title} className="relative flex flex-col gap-3 lg:px-6 lg:first:pl-0">
+            {/* линия-коннектор */}
+            <span
+              aria-hidden="true"
+              className="hidden lg:absolute lg:top-6 lg:-left-px lg:h-0.5 lg:w-6"
+              style={{ background: "var(--line)" }}
+            />
+            <div className="flex items-center gap-3">
+              <span
+                className="flex h-12 w-12 items-center justify-center rounded-md border-[1.5px] font-display text-xl font-semibold"
+                style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
               >
-                <div className="w-12 h-12 rounded-full bg-accent-soft flex items-center justify-center mb-4">
-                  <step.icon size={22} className="text-accent" strokeWidth={1.5} />
-                </div>
-                <span className="text-xs text-accent font-medium mb-1">
-                  Шаг {i + 1}
-                </span>
-                <h3 className="font-medium mb-2">{step.title}</h3>
-                <p className="text-sm text-muted">{step.desc}</p>
-              </div>
-
-              {i < steps.length - 1 && (
-                <div className="hidden md:block absolute top-1/2 -right-2 transform -translate-y-1/2 text-border z-10">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M6 3l5 5-5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-              )}
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-semibold text-foreground">{step.title}</h3>
             </div>
-          ))}
-        </div>
-      </div>
+            <p className="max-w-56 text-sm leading-relaxed text-muted">{step.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
