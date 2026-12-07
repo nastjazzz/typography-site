@@ -1,177 +1,158 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { Send, CheckCircle, AlertCircle, Phone, Mail, MapPin, Clock } from "lucide-react";
+import {
+  FORMSPREE_ENDPOINT,
+  isFormspreeConfigured,
+  validateForm,
+  type FormErrors,
+  type FormValues,
+} from "../lib/form";
 
-type FormState = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading" | "success" | "error";
 
-const contacts = [
-  { icon: Phone, label: "+7 963 782-48-37", href: "tel:+79637824837" },
-  { icon: Mail, label: "t0105@mail.ru", href: "mailto:t0105@mail.ru" },
-  { icon: MapPin, label: "Москва" },
-  { icon: Clock, label: "Пн–Пт, 9:00–18:00" },
-];
+const EMPTY: FormValues = { name: "", company: "", contact: "", task: "" };
 
 export function ContactForm() {
-  const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-  const [state, setState] = useState<FormState>("idle");
+  const [values, setValues] = useState<FormValues>(EMPTY);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [status, setStatus] = useState<Status>("idle");
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setState("loading");
-
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    try {
-      const res = await fetch("https://formspree.io/f/XXXXXXXX", {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-
-      if (res.ok) {
-        setState("success");
-        form.reset();
-      } else {
-        setState("error");
-      }
-    } catch {
-      setState("error");
-    }
+  const set = (field: keyof FormValues) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setValues((v) => ({ ...v, [field]: e.target.value }));
   };
 
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const errs = validateForm(values);
+    setErrors(errs);
+    if (Object.keys(errs).length > 0) {
+      setStatus("idle");
+      return;
+    }
+
+    setStatus("loading");
+    try {
+      if (isFormspreeConfigured()) {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: JSON.stringify(values),
+        });
+        if (!res.ok) throw new Error(`Formspree ${res.status}`);
+      } else {
+        // demo-режим: endpoint ещё не зарегистрирован
+        await new Promise((r) => setTimeout(r, 600));
+        console.log("[demo] заявка:", values);
+      }
+      setStatus("success");
+      setValues(EMPTY);
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const inputCls =
+    "h-12 w-full rounded-md border bg-card px-4 text-base text-foreground placeholder:text-muted/70 focus:outline-none";
+  const borderErr = { borderColor: "var(--red)" };
+  const borderOk = { borderColor: "var(--line)" };
+
   return (
-    <section id="contacts" ref={ref} className="py-20 md:py-28">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div
-          className={`transition-all duration-600 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] mb-4">
-            Расскажите о задаче
-          </h2>
-          <p className="text-muted max-w-xl mb-12">
-            Ответим в течение рабочего дня и поможем подобрать решение
-          </p>
+    <form onSubmit={onSubmit} noValidate className="max-w-xl">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="cf-name" className="mb-1.5 block text-sm font-medium text-foreground">
+            Имя <span className="text-red-text">*</span>
+          </label>
+          <input
+            id="cf-name"
+            type="text"
+            autoComplete="name"
+            value={values.name}
+            onChange={set("name")}
+            aria-invalid={Boolean(errors.name)}
+            className={inputCls}
+            style={errors.name ? borderErr : borderOk}
+          />
+          {errors.name && (
+            <p className="mt-1.5 text-sm text-red-text">{errors.name}</p>
+          )}
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
-          <form
-            onSubmit={handleSubmit}
-            className={`lg:col-span-3 space-y-5 transition-all duration-600 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-1.5">
-                  Имя <span className="text-accent">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 rounded-lg bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors text-foreground placeholder:text-muted/50"
-                  placeholder="Ваше имя"
-                />
-              </div>
-              <div>
-                <label htmlFor="company" className="block text-sm font-medium mb-1.5">
-                  Компания
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  className="w-full px-4 py-3 rounded-lg bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors text-foreground placeholder:text-muted/50"
-                  placeholder="Название компании"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="contact" className="block text-sm font-medium mb-1.5">
-                Телефон или email <span className="text-accent">*</span>
-              </label>
-              <input
-                type="text"
-                id="contact"
-                name="contact"
-                required
-                className="w-full px-4 py-3 rounded-lg bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors text-foreground placeholder:text-muted/50"
-                placeholder="+7 (___) ___-__-__ или email"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium mb-1.5">
-                Что нужно сделать
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={4}
-                className="w-full px-4 py-3 rounded-lg bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors text-foreground placeholder:text-muted/50 resize-none"
-                placeholder="Опишите задачу: тираж, сроки, пожелания"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={state === "loading"}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white font-medium rounded-lg hover:bg-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {state === "loading" ? (
-                "Отправляем..."
-              ) : (
-                <>
-                  <Send size={16} />
-                  Отправить заявку
-                </>
-              )}
-            </button>
-
-            {state === "success" && (
-              <div className="flex items-center gap-2 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 animate-fade-up">
-                <CheckCircle size={20} />
-                <span>Заявка отправлена! Мы свяжемся с вами в ближайшее время.</span>
-              </div>
-            )}
-
-            {state === "error" && (
-              <div className="flex items-center gap-2 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 animate-fade-up">
-                <AlertCircle size={20} />
-                <span>Ошибка отправки. Попробуйте ещё раз или свяжитесь с нами по телефону.</span>
-              </div>
-            )}
-          </form>
-
-          <div
-            className={`lg:col-span-2 space-y-6 transition-all duration-600 delay-300 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <div className="p-6 rounded-2xl bg-surface border border-border space-y-5">
-              {contacts.map((c) => (
-                <div key={c.label} className="flex items-center gap-3">
-                  <c.icon size={18} className="text-accent shrink-0" />
-                  {c.href ? (
-                    <a href={c.href} className="text-foreground hover:text-accent transition-colors">
-                      {c.label}
-                    </a>
-                  ) : (
-                    <span>{c.label}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+        <div>
+          <label htmlFor="cf-company" className="mb-1.5 block text-sm font-medium text-foreground">
+            Компания
+          </label>
+          <input
+            id="cf-company"
+            type="text"
+            autoComplete="organization"
+            value={values.company}
+            onChange={set("company")}
+            className={inputCls}
+            style={borderOk}
+          />
         </div>
       </div>
-    </section>
+
+      <div className="mt-5">
+        <label htmlFor="cf-contact" className="mb-1.5 block text-sm font-medium text-foreground">
+          Телефон или email <span className="text-red-text">*</span>
+        </label>
+        <input
+          id="cf-contact"
+          type="text"
+          autoComplete="tel"
+          value={values.contact}
+          onChange={set("contact")}
+          aria-invalid={Boolean(errors.contact)}
+          className={inputCls}
+          style={errors.contact ? borderErr : borderOk}
+        />
+        {errors.contact && (
+          <p className="mt-1.5 text-sm text-red-text">{errors.contact}</p>
+        )}
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor="cf-task" className="mb-1.5 block text-sm font-medium text-foreground">
+          Что нужно сделать
+        </label>
+        <textarea
+          id="cf-task"
+          rows={5}
+          placeholder="Опишите задачу: тираж, сроки, пожелания"
+          value={values.task}
+          onChange={set("task")}
+          className="w-full rounded-md border bg-card px-4 py-3 text-base text-foreground placeholder:text-muted/70 focus:outline-none"
+          style={borderOk}
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={status === "loading"}
+        className="mt-6 inline-flex h-12 items-center rounded-md bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-hover disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "loading" ? "Отправляем…" : "Отправить заявку"}
+      </button>
+
+      {status === "success" && (
+        <p
+          role="status"
+          className="mt-4 rounded-md border-l-4 bg-card px-4 py-3 text-sm text-foreground"
+          style={{ borderColor: "var(--ink-green)" }}
+        >
+          Заявка отправлена. Ответим в течение рабочего дня.
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert" className="mt-4 text-sm text-red-text">
+          Не получилось отправить. Позвоните нам: +7 963 782-48-37.
+        </p>
+      )}
+    </form>
   );
 }
